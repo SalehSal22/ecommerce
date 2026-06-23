@@ -1,0 +1,155 @@
+{
+    "metrics": {
+        "iteration_duration": {
+            "med": 32107.036212,
+            "max": 45153.239566,
+            "p(90)": 40273.144697100004,
+            "p(95)": 41271.47450435,
+            "avg": 32604.81806639667,
+            "min": 13196.373033
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 7395.4619573506625,
+            "min": 442.556733,
+            "med": 5158.438985,
+            "max": 26344.140708,
+            "p(90)": 16056.431965,
+            "p(95)": 17891.167653399993
+        },
+        "checks": {
+            "passes": 1355,
+            "fails": 66,
+            "value": 0.9535538353272344
+        },
+        "http_req_waiting": {
+            "avg": 7217.623292551293,
+            "min": 441.931056,
+            "med": 4969.614295,
+            "max": 26343.431445,
+            "p(90)": 16006.861323000003,
+            "p(95)": 17447.17179059999
+        },
+        "vus_max": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+        },
+        "vus": {
+            "value": 21,
+            "min": 21,
+            "max": 100
+        },
+        "http_reqs": {
+            "count": 1355,
+            "rate": 13.599774777893678
+        },
+        "http_req_connecting": {
+            "p(90)": 0.19418920000000026,
+            "p(95)": 0.2763685,
+            "avg": 0.16282696088560877,
+            "min": 0.070479,
+            "med": 0.118896,
+            "max": 4.454469
+        },
+        "http_req_failed": {
+            "passes": 66,
+            "fails": 1289,
+            "value": 0.04870848708487085
+        },
+        "http_req_duration": {
+            "avg": 7218.335775737273,
+            "min": 442.556733,
+            "med": 4970.462219,
+            "max": 26344.140708,
+            "p(90)": 16007.987072200003,
+            "p(95)": 17447.74447349999
+        },
+        "http_req_sending": {
+            "avg": 0.08217916974169749,
+            "min": 0.024529,
+            "med": 0.044743,
+            "max": 1.844208,
+            "p(90)": 0.08637460000000005,
+            "p(95)": 0.154388
+        },
+        "http_req_receiving": {
+            "avg": 0.6303040162361637,
+            "min": 0.131517,
+            "med": 0.609925,
+            "max": 2.769581,
+            "p(90)": 0.8037534000000003,
+            "p(95)": 0.9521838999999997
+        },
+        "iterations": {
+            "count": 300,
+            "rate": 3.011020246028121
+        },
+        "data_sent": {
+            "count": 608159,
+            "rate": 6103.930206014053
+        },
+        "http_req_blocked": {
+            "avg": 0.23170198302582945,
+            "min": 0.111281,
+            "med": 0.167376,
+            "max": 4.595233,
+            "p(90)": 0.2794432,
+            "p(95)": 0.3768979999999999
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "data_received": {
+            "count": 2624230,
+            "rate": 26338.698867447918
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "Logged in successfully": {
+                    "name": "Logged in successfully",
+                    "path": "::Logged in successfully",
+                    "id": "d49817cf80979ec50dd47c5eb3c620ef",
+                    "passes": 300,
+                    "fails": 0
+                },
+                "Fetched products": {
+                    "id": "ef2615688d4de844ecfa53e3664a22ff",
+                    "passes": 300,
+                    "fails": 0,
+                    "name": "Fetched products",
+                    "path": "::Fetched products"
+                },
+                "Added to cart (201)": {
+                    "fails": 0,
+                    "name": "Added to cart (201)",
+                    "path": "::Added to cart (201)",
+                    "id": "ef68da9d050c622401752f71a25228f7",
+                    "passes": 455
+                },
+                "Order placed (201)": {
+                    "fails": 66,
+                    "name": "Order placed (201)",
+                    "path": "::Order placed (201)",
+                    "id": "d82366b9eba88757ab9140740464cf03",
+                    "passes": 234
+                },
+                "Order failed due to stock (4xx)": {
+                    "name": "Order failed due to stock (4xx)",
+                    "path": "::Order failed due to stock (4xx)",
+                    "id": "54598ff32b118ada770a88b245f736af",
+                    "passes": 66,
+                    "fails": 0
+                }
+            }
+    }
+}

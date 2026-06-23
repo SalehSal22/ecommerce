@@ -10,7 +10,8 @@ use Illuminate\Foundation\Queue\Queueable;
 class MakeReports implements ShouldQueue
 {
     use Queueable;
-
+    protected $retries = 3;
+    protected $timeout = 10;
     /**
      * Create a new job instance.
      */

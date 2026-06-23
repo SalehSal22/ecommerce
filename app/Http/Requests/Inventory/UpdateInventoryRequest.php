@@ -19,6 +19,7 @@ class UpdateInventoryRequest extends FormRequest
     {
         return [
             'stock' => ['required', 'integer', 'min:0'],
+            'version' => ['required', 'integer', 'min:1'],
         ];
     }
 }

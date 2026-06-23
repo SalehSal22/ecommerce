@@ -10,8 +10,9 @@ use Illuminate\Support\Facades\Mail;
 
 class recieptEmail implements ShouldQueue
 {
-    use Queueable;
-    const retries = 3;
+    use Queueable;  
+    protected $retries = 3;
+    protected $timeout = 60;
     /**
      * Create a new job instance.
      */

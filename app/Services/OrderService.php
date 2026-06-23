@@ -10,6 +10,7 @@ use App\Models\Product;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class OrderService
 {
@@ -44,9 +45,9 @@ class OrderService
 
             $items = $cart->items()->orderBy('product_id')->get();
             foreach ($items as $item) {
-                $lock = Cache::lock('product_' . $item->product->id, 10);
+                $lock = Cache::lock('product_' . $item->product->id, 13);
 
-                $lock->block(5);
+                $lock->block(7);
 
                 $locks[] = $lock;
             }
@@ -61,7 +62,18 @@ class OrderService
                 ]);
 
                 foreach ($items as $item) {
+
+                    $startTime = microtime(true);
+
                     $product = Product::lockForUpdate()->findOrFail($item->product_id);
+
+                    $lockWaitTime = (microtime(true) - $startTime) * 1000; // Convert to milliseconds
+
+                    Log::info("DB Lock Wait Time for Product {$item->product_id}", [
+                            'wait_time_ms' => round($lockWaitTime, 2),
+                            'worker_pid' => getmypid(), // Shows which PHP process handled it
+                            'container' => gethostname(), // <--- Adds the Docker Container ID
+                        ]);
 
                     if ($product->stock < $item->quantity) {
                         abort(422, 'Insufficient stock for product: ' . $product->name);
@@ -69,7 +81,7 @@ class OrderService
 
                     $product->stock -= $item->quantity;
                     $product->save();
-    
+
                     $price = $product->price;
                     $subtotal = $price * $item->quantity;
                     $total += $subtotal;
@@ -103,3 +115,4 @@ class OrderService
         }
     }
 }
+

@@ -6,12 +6,19 @@ use App\Http\Requests\Product\StoreProductRequest;
 use App\Http\Requests\Product\UpdateProductRequest;
 use App\Models\Product;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Cache;
 
 class ProductService
 {
     public function list(): Collection
     {
+
+        // return Cache::remember('products', 60, function () {
+
+        usleep(500000);
+
         return Product::all();
+        // });
     }
 
     public function get(int $id): Product
